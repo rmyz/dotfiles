@@ -18,6 +18,7 @@ alias gtc="git town continue"
 alias gpf="git push -f"
 alias gs="git sync"
 alias myip="curl ipinfo.io"
+alias bu="brew upgrade"
 
 ## Generic settings
 export OPENCODE_DISABLE_CLAUDE_CODE=1
