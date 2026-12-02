@@ -1,8 +1,8 @@
 ---
-description: Cross-review reviewer pinned to github-copilot/kimi-k3.
+description: Cross-review reviewer pinned to github-copilot/gemini-4-neon.
 mode: subagent
 hidden: true
-model: github-copilot/kimi-k3
+model: github-copilot/gemini-4-neon
 temperature: 0.1
 permission:
   edit: deny

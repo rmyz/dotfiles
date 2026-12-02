@@ -1,8 +1,8 @@
 ---
-description: Cross-review reviewer pinned to openai/gpt-6-sol.
+description: Cross-review reviewer pinned to github-copilot/gpt-6.2-sol.
 mode: subagent
 hidden: true
-model: openai/gpt-6-sol
+model: github-copilot/gpt-6.2-sol
 temperature: 0.1
 permission:
   edit: deny

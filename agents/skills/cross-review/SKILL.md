@@ -64,8 +64,8 @@ subagent:
 | Subagent        | Model                            |
 | --------------- | -------------------------------- |
 | `reviewer-opus` | `github-copilot/claude-opus-5.5` |
-| `reviewer-kimi` | `github-copilot/kimi-k3`         |
-| `reviewer-sol`  | `openai/gpt-6-sol`               |
+| `reviewer-gemini` | `github-copilot/gemini-4-neon` |
+| `reviewer-sol`  | `github-copilot/gpt-6.2-sol` |
 | `reviewer-grok` | `github-copilot/grok-4.7`        |
 
 Every reviewer gets the identical briefing:
