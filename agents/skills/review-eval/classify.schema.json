@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding": { "type": "string" },
+          "label": { "enum": ["addressed", "raised_later", "unsupported"] }
+        },
+        "required": ["finding", "label"]
+      }
+    }
+  },
+  "required": ["labels"]
+}

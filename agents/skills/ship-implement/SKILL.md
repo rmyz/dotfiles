@@ -7,12 +7,12 @@ disable-model-invocation: true
 # Ship: implement
 
 Phase 2 of `ship`. The invariants and session rules in
-`~/.agents/skills/ship/SKILL.md` apply; read that file first.
+`~/.agents/skills/kship/SKILL.md` apply; read that file first.
 
 ## First actions
 
 Run ship's "First actions" and "Confirm bootstrap" from
-`~/.agents/skills/ship/SKILL.md`. The plan file is the implementation handoff; do not
+`~/.agents/skills/kship/SKILL.md`. The plan file is the implementation handoff; do not
 re-investigate or expand its scope.
 
 ## Implement

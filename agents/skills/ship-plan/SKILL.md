@@ -7,7 +7,7 @@ disable-model-invocation: true
 # Ship: plan
 
 Phase 1 of `ship`. The invariants, stops, and session rules in
-`~/.agents/skills/ship/SKILL.md` apply; read that file first.
+`~/.agents/skills/kship/SKILL.md` apply; read that file first.
 
 In OpenCode, this phase runs as the `ship-plan` agent and delegates routine I/O
 (code inspection, CodeGraph queries, and commands) to the `build` subagent. Write
@@ -19,7 +19,7 @@ The working directory must be a Kibana feature worktree: inside a git worktree w
 current branch is not `main`. If it is not, stop and tell the user to run
 `/init-worktree`.
 
-Run ship's "First actions" step 1 from `~/.agents/skills/ship/SKILL.md`. The
+Run ship's "First actions" step 1 from `~/.agents/skills/kship/SKILL.md`. The
 `Worktree` path in the invocation prompt is the payload.
 
 ## Investigate

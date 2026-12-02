@@ -1,7 +1,6 @@
 ---
-name: ship
-description: End-to-end Kibana workflow taking one task from intake to a draft PR on elastic/kibana without approval stops, split into three phases (plan, implement, review) that each run in their own session. Runs on Orca worktrees and terminals. Invoke explicitly with an issue link, PR number, or task description.
-disable-model-invocation: true
+name: kship
+description: End-to-end Kibana workflow taking one task from intake to a draft PR on elastic/kibana without approval stops, split into three phases (plan, implement, review) that each run in their own session. Runs on Orca worktrees and terminals. Invoke only when the user explicitly asks for it, with an issue link, PR number, or task description.
 ---
 
 # Ship

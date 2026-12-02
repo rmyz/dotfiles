@@ -15,13 +15,22 @@ boundary, hides an error, or breaks a stored id. Look for these first.
   strings by hand.
 - When two components need the same handler, extract one hook. Do not copy the
   handler.
+- Before you keep a hardcoded string or number, check whether an enum, schema, or
+  constant in the plugin or its dependencies already defines it. This includes
+  status values, entity types, limits, and aggregation sizes. Import it.
 
 ## Types
 
 - Do not use `as` type assertions in source or tests. Narrow with a type guard, or
   build the value with a typed factory. `as const` is allowed.
 - Mark a field optional only when it can be missing at runtime.
-- Switch over a union with a `default` branch that assigns the value to `never`.
+- Branch over a union with a `switch` whose `default` assigns the value to `never`.
+  Do not use an `if` chain.
+
+## Schemas
+
+- When you change an enum value or a limit, update every `describe()` text, sibling
+  limit, and `z.literal` narrowing that depends on it.
 
 ## Errors
 
@@ -59,6 +68,13 @@ boundary, hides an error, or breaks a stored id. Look for these first.
   `EuiButtonEmpty` instead of an `EuiLink` without `href`.
 - Give each interactive element a unique `data-test-subj` within its file.
 - Wrap every user-facing string in `i18n.translate` or `FormattedMessage`.
+- When an event must count a completed action, tag the control that completes it,
+  not the control that opens it.
+- When one flow has an opener and a confirm, give each its own EBT action. Do not reuse an action that another control in the same flow already sends.
+- A shared card or modal takes its EBT element from the surface that renders it.
+  Do not hardcode one in the shared component.
+- When you replace `EuiConfirmModal` with `EuiModal`, keep `role="alertdialog"`.
+- A click tag is read when the click reaches `window`. When the click handler swaps the tagged element's attributes, defer the state change until after the click.
 
 ## Security
 
@@ -77,8 +93,11 @@ boundary, hides an error, or breaks a stored id. Look for these first.
 Each trigger is something a reviewer can see in the diff. When it matches, apply the
 named section.
 
-- The diff adds a helper, hook, constant, or URL builder: Reuse.
-- The diff adds `as`, an optional field, or a union `switch`: Types.
+- The diff adds a helper, hook, constant, URL builder, or a hardcoded string or
+  number: Reuse.
+- The diff adds `as`, an optional field, or branching on a union value (`switch` or
+  `if` chain): Types.
+- The diff changes an enum value, a limit, or a schema field: Schemas.
 - The diff adds `catch`, `.catch`, or a `Promise.all`: Errors.
 - The diff imports from or queries another plugin: Plugin boundaries.
 - The diff renames or removes an id, schema field, route, URL parameter, or event, or

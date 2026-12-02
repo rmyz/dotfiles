@@ -55,6 +55,13 @@ Gotchas:
 - Mode buttons: `[data-test-subj=automationAlertSourceMode] [data-test-subj=exclude]`.
 - Delete test automations with `DELETE /internal/nightshift/automations/<id>`.
 
+### Every (schedule) trigger and daily limit
+Add trigger > "Every…" (option text starts with `Every`). Unit button `Schedule unit` defaults to Hour; options Hour, Day, Week. "between hours" checkbox defaults to 09:00 to 17:00 UTC (inclusive window, 9 runs). Daily limit spinbutton "Daily trigger limit" defaults to 20; switch "No daily limit". Callout `automationDailyLimitBelowScheduleCallout` shows when limit < runs per day (hourly 24, window `end - start + 1`) and is absent for day, week, alert and Slack triggers and for unlimited. Save needs instructions (textbox "Instructions"). Saved limit is `runtime.dailyDispatchLimit` in `GET /internal/nightshift/automations`. The detail flyout shows the callout too.
+Gotchas:
+- EUI switch, checkbox, unit dropdown and its options need `eval` `el.click()`; `agent-browser click` does nothing.
+- `snapshot` refs go stale after the form changes. Re-snapshot before `fill`. A grep for "Daily trigger limit" also matches the container line, so match `spinbutton "Daily trigger limit"`.
+- Without one-time setup the page shows "One-time admin setup required for this space" instead of the form.
+
 ## Permissions and service accounts
 Stateful setup without SAML: `node -r @kbn/setup-node-env x-pack/solutions/observability/plugins/nightshift_investigations/scripts/create_service_account_roles.ts`; dev.yml `xpack.security.serviceAccounts.enabled: true`, `xpack.encryptedSavedObjects.encryptionKey` (32+ chars), `server.publicBaseUrl: http://localhost:5601/<base>`; `POST /internal/security/service_account` body `{"name":"nightshift_agent","roles":["nightshift_agent"]}` (same for `nightshift_automations`) BEFORE `_enable`.
 Users: `POST localhost:9200/_security/user/<name>` with roles; Kibana roles via `PUT /api/security/role/<role>` with `feature.nightshift: ["read"|"all"]`. `manage_security` is the ES cluster privilege that gates create/edit/delete. Run needs `workflowsManagement`.

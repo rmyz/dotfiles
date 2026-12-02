@@ -83,6 +83,7 @@ Use the label values that `AGENTS.md` defines for `TEAM_LABEL`, `RELEASE_NOTE_LA
   - Placed before `## How to test`.
   - Include this section whenever QA demo files exist. Omit it entirely otherwise.
   - Attach every demo file (recording, screenshot, or text output). Label each one, for example happy path and failure scenario.
+  - With more than one asset, always show them in a markdown table, one label per column header and one asset per cell. Use a bare `![label](file)` line only for a single asset.
   - After the PR exists, upload the files with `gh pr edit <n> --repo elastic/kibana --body-file <body.md> --attach './file.png#alt text'` (repeat the flag per file). `gh` uploads each file to `user-attachments` and appends `![alt](url)` to the body. Paths resolve relative to the body file's directory, then the cwd.
   - Use a `Cell | Before | After` table only when the change alters an existing screen. `gh` rewrites only markdown references (`![alt](./a.png)`), not `<img src="./a.png">`, and markdown images cannot set width. So run `--attach` once, read the URLs back with `gh pr view <n> --json body -q .body`, rebuild the body with `<img src="<url>" width="300">` tags, and apply it with `--body-file` and no `--attach`. Each `--attach` run uploads again, so never repeat it for the same files.
   - A body reference only matches an attached file when it uses the same text as the flag without the `#alt` part (`![alt](./a.png)` with `--attach ./a.png#alt` fails). When it fails, `gh` appends the uploaded files at the end, so read the URLs from there and remove the appended lines.
@@ -141,7 +142,7 @@ gh pr comment "$PR_URL" --body '/ci'
 ```
 
 Omit `Closes #<id>` if there is no public issue. Omit `## Demo` if there is no demo file. Insert `## Risk`
-before `## How to test` only when the Risk rules apply. With demo files, repeat the
-`![<label>](<demo-file>)` line per file, then upload them as described under **Demo**.
+before `## How to test` only when the Risk rules apply. With one demo file, use one
+`![<label>](<demo-file>)` line. With several, put them in a table (`| <label> | <label> |` header, one `![<label>](<demo-file>)` per cell). Then upload them as described under **Demo**.
 
 Output the created `PR_URL`.

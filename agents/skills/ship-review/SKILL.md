@@ -7,12 +7,12 @@ disable-model-invocation: true
 # Ship: review
 
 Phase 3 of `ship`. The invariants and session rules in
-`~/.agents/skills/ship/SKILL.md` apply; read that file first.
+`~/.agents/skills/kship/SKILL.md` apply; read that file first.
 
 ## First actions
 
 Run ship's "First actions" and "Confirm bootstrap" from
-`~/.agents/skills/ship/SKILL.md`. Read the plan's `Deviations` section too: plan plus
+`~/.agents/skills/kship/SKILL.md`. Read the plan's `Deviations` section too: plan plus
 deviations is the intent the implementation must be judged against. Include untracked
 files in the change set. Then:
 
@@ -39,7 +39,7 @@ families with the technical and product rubrics, then synthesizes findings into
 act-on, consider, noted, and dismissed buckets weighted by cross-model agreement.
 Give it the plan file path for the intent.
 
-Before you apply any fix, run `"$HOME/.agents/skills/ship/scripts/snapshot.sh"` and
+Before you apply any fix, run `"$HOME/.agents/skills/kship/scripts/snapshot.sh"` and
 record the printed SHA as `PRE`.
 
 Verify each finding against the code. Fix confirmed correctness, security, and

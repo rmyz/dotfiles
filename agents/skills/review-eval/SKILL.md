@@ -49,8 +49,25 @@ The script checks out each case in a temporary detached worktree of
 - `config`: the dotfiles commit, with `-dirty` when review files have uncommitted
   changes.
 
-Keep a review change only when `recall_pct` rises on `dev` and does not fall on
-`holdout`. Compare two runs only when they cover the same split.
+Keep a review change only when `recall_pct` rises on `dev` by more than the run-to-run
+spread and does not fall on `holdout`. Compare two runs only when they cover the same
+split. One expected comment is worth about 1.7 points. Three identical `code dev` runs on
+2026-11-24 scored 51, 38, and 41. A single run has a spread of about 13 points, so
+compare the mean of at least three runs per config.
+
+## Diagnose
+
+- `scripts/compare.py <cross|code> <dev|holdout|all>`: prints the recall of every
+  run, the spread between runs, and each expected comment as never caught, flaky, or
+  always caught. Read "never caught" first. Recurring themes there (for example reuse
+  of an existing constant) show which rules `REVIEW.md` lacks.
+- `scripts/classify.sh <run-dir>`: labels each unmatched finding as `addressed`,
+  `raised_later`, or `unsupported`, using the commits pushed after the reviewed commit
+  and the later human comments. Findings with the first two labels are a floor on the
+  true positives. `unsupported` does not mean wrong. Report
+  `(caught + addressed + raised_later) / findings` as the precision floor.
+- To measure variance, run the same reviewer and split several times with no config
+  change, then run `compare.py`.
 
 ## Feedback loop
 
@@ -77,12 +94,14 @@ edits `REVIEW.md` or a skill.
 2. **Score the new cases.** Run `scripts/run.sh code all <pr>` for each new case.
 3. **Rescore after config changes.** When `pending.sh` reported a config change,
    run `scripts/run.sh code all` and then `scripts/run.sh cross all`.
-4. **Propose fixes.** Read each new `dev` case's `score.json`. For each human comment
-   the review missed, check `REVIEW.md`. Propose a new rule when no rule covers it.
+4. **Diagnose and propose fixes.** Run `scripts/compare.py` and `scripts/classify.sh`
+   on the newest full `code` run. Read each new `dev` case's `score.json`. For each
+   human comment the review missed, check `REVIEW.md`. Propose a new rule when no rule covers it.
    When a rule covers it and the reviewer still missed it, propose a lint rule or a
    skill check instead.
 5. **Report.** Write `~/Code/ai-generated/files/review-eval/reports/<date>.md`. List
    the new cases, the new `scores.tsv` rows compared with the previous rows for the
-   same reviewer and split, and the proposals. Set the Orca card comment to one line
+   same reviewer and split, the run-to-run spread, the precision floor, and the
+   proposals. Set the Orca card comment to one line
    with the recall change and the number of proposals:
    `ORCA worktree set --worktree current --comment "<line>" --json`.
