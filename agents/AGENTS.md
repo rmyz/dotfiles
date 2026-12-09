@@ -55,8 +55,9 @@ A test must fail when a real regression ships. Every test costs CI time, and eve
 
 ### UI copy
 
-- Never modify or rephrase UI text, labels, buttons, tooltips, error messages, or other user-facing strings automatically.
-- If a task requires a UI copy change, stop and ask for explicit confirmation with the exact proposed text. Wait for approval before editing the code or localization bundle.
+- Never modify or rephrase existing UI text, labels, buttons, tooltips, error messages, or other user-facing strings automatically.
+- If a task requires a change to existing copy, stop and ask for explicit confirmation with the exact proposed text. Wait for approval before editing the code or localization bundle.
+- New copy needs no confirmation. Write it, follow the surrounding wording, and list it in the changed-files summary.
 
 ## Workflow
 

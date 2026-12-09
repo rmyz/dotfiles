@@ -58,6 +58,7 @@ before you write the handoff. A criterion a user can observe in the app needs a
 check that runs in the app (browser steps or a request), not only a jest file. For
 UI and API checks, name the feature file in
 `~/.agents/skills/kibana-verify/features/` for the area, or state that none exists.
+The plan must cover every criterion. Never drop, merge, or defer one.
 Later phases verify the change with `kibana-verify`, which reports each criterion
 as `pass`, `fail`, or `blocked`.
 For a bug fix, add the reproduction that fails before the fix. Each implementation
@@ -65,7 +66,7 @@ step ends with its cheapest check: one jest file,
 `node scripts/type_check --project <tsconfig.json>`, or one request. Never plan the
 full `type_check` as a step check.
 
-## Write the implementation handoff
+## Write the plan file
 
 Write a standalone plan outside the repository:
 
@@ -81,6 +82,26 @@ the relevant flow, expected file changes, the verification recipe, `Size` and
 `Follow-ups` when the change was split or kept large, Scout config paths and
 compatibility, and any known risks or open questions. Resolve decisions from the
 task context.
+
+## Cross-check the plan
+
+When the estimated change is above 100 lines or touches more than 3 areas, run `cross-review` in Plan mode on the plan file, with the task as the intent. Skip this step for smaller changes. Update the plan for each Act-on finding.
+A finding that changes the acceptance criteria, size, or scope falls under
+`Stop and ask`. List the Consider findings under `Risks` in the plan. If `opencode`
+is unavailable, report a blocker.
+
+## Stop and ask
+
+After the plan file is final, stop and ask the user for confirmation when the plan
+deviates from the task. Examples:
+
+- The plan cannot cover every acceptance criterion.
+- The change exceeds 500 lines and you propose a split or keep it as one PR.
+- The task appears unnecessary or already done.
+- The plan changes existing UI copy.
+
+State the deviation and your recommendation. Wait for the answer. Do not spawn the
+`[IMPLEMENT]` session until the user confirms.
 
 Set the card status:
 

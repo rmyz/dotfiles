@@ -36,7 +36,7 @@ print the question as a blocker.
 
 ## Step 1: Scope and intent
 
-Two modes:
+Three modes:
 
 - **Local** (default): the default scope from `~/.agents/REVIEW.md`. The diff is
   `git diff "$(git merge-base upstream/main HEAD)"` plus the untracked files from
@@ -49,6 +49,13 @@ Two modes:
   files. The diff is `gh pr diff <n> --repo <owner/repo>`. Reviewers read a full file
   at the PR's version with `gh api "repos/<owner/repo>/contents/<path>?ref=<HEAD_SHA>" -H "Accept: application/vnd.github.raw"`,
   never from disk, and skip files with status `removed`.
+
+- **Plan**: the invocation names a plan file instead of a diff. Reviewers read the
+  plan, the task, and the codebase. The diff scope rule and the two rubrics do not
+  apply. Each reviewer reports only: acceptance criteria that are missing, split, or
+  untestable; files or callers the plan misses; checks weaker than their criterion;
+  and a smaller or safer approach. Each finding names the plan section and the
+  evidence in the code. Steps 2 and 3 run unchanged otherwise.
 
 State the intent in one paragraph before spawning anything: what the change is trying
 to accomplish, derived from the plan file, the linked issue, the PR description,

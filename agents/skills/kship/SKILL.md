@@ -56,8 +56,9 @@ Each phase skill sets the Orca card status and a one-line comment with
 
 ## Flow
 
-Planning, implementation, validation, and draft PR creation run without approval
-stops. Stop only for a genuine blocker, such as unclear requirements, an unmet
+Implementation, validation, and draft PR creation run without approval stops.
+Planning stops for confirmation when the plan deviates from the task (see
+`ship-plan`). Stop only for a genuine blocker, such as unclear requirements, an unmet
 acceptance criterion, a failing check that cannot be fixed, or a merge conflict
 that cannot be resolved. Report review changes and remaining considerations with
 the draft PR URL.

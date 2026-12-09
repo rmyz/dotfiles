@@ -46,7 +46,7 @@ Verify each finding against the code. Fix confirmed correctness, security, and
 maintainability issues that block a PR and fit the task. Record which findings you
 fixed, which you did not fix, and why. Stop if a finding needs a product decision
 that the task context cannot resolve.
-Do not change UI copy. Report the proposed text under the findings left open.
+Do not change existing UI copy. Report the proposed text under the findings left open. New copy needs no confirmation.
 
 When you fixed at least one finding, run a second round on the fixes only. Run the snapshot script
 again and record the SHA as `POST`. Run cross-review with scope
