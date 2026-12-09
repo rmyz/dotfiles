@@ -12,6 +12,7 @@ eval "$(fnm env --use-on-cd --shell zsh)"
 alias vscode="open $1 -a \"Visual Studio Code\""
 alias c="open $1 -a Cursor"
 alias oc="opencode"
+cclaude() { orca agent launch --agent claude --surface chat --focus ${1:+--prompt "$1"}; }
 alias grm="git rebase main"
 alias grc="git rebase --continue"
 alias gtc="git town continue"

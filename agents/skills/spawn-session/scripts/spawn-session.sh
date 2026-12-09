@@ -27,4 +27,11 @@ if [ -z "${ORCA_TERMINAL_HANDLE:-}${ORCA_AGENT_SESSION_ID:-}" ]; then
   exit 2
 fi
 
-"${ORCA_CLI_COMMAND:-orca}" terminal create --worktree "path:$DIR" --title "$TITLE" --command "$CMD" --json
+ORCA=${ORCA_CLI_COMMAND:-orca}
+
+if [ -n "${CLAUDECODE:-}" ] && [ -z "${PI_CODING_AGENT:-}" ]; then
+  "$ORCA" agent launch --agent claude --worktree "path:$DIR" --prompt "$PROMPT" --json
+  exit
+fi
+
+"$ORCA" terminal create --worktree "path:$DIR" --title "$TITLE" --command "$CMD" --json
