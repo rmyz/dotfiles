@@ -18,7 +18,7 @@ brew "k9s"
 # Run a Kubernetes cluster locally
 brew "minikube"
 # AI coding agent, built for the terminal (1.x tap; homebrew-core tracks 2.x)
-brew "anomalyco/tap/opencode"
+brew "opencode"
 # Minimal, extensible AI coding agent
 brew "pi-coding-agent"
 # Pinentry for GPG on Mac
