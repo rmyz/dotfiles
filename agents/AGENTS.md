@@ -80,7 +80,7 @@ A test must fail when a real regression ships. Every test costs CI time, and eve
 - Store generated artifacts under `~/Code/ai-generated/<work-id>/`. `<work-id>` is the
   current branch name with `/` replaced by `-`, or the issue number when there is no
   branch. Put plans in `plans`, screenshots and recordings in `demo`, and other
-  standalone files in `files`. Stores shared across work, such as `review-eval`, live
+  standalone files in `files`. Stores shared across work live
   under `~/Code/ai-generated/files/`. Create the destination directory before writing. Use `/tmp` only for ephemeral
   process state such as locks and sockets.
 

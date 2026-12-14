@@ -333,24 +333,23 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
 <header>
   <p class="eyebrow">rmyz agent stack · ~/.dotfiles/agents/skills</p>
   <h1><span class="num">7</span> shared skills carry every flow</h1>
-  <p class="lead">kship, review-pr, unblock-pr, and teardown are thin recipes. They call the same few skills, and <b>cross-review is used by four flows</b>. Change a shared skill once and every flow changes.</p>
+  <p class="lead">kship, review-pr, unblock-pr, and teardown are thin recipes. They call the same few skills, and <b>cross-review is used by three flows</b>. Change a shared skill once and every flow changes.</p>
   <p class="meta">source github.com/rmyz/dotfiles · agents/skills · agents/AGENTS.md · agents/REVIEW.md</p>
 </header>
 
 <section>
-  <div class="sec-head"><p class="ve-label caps">Coverage</p><h2>cross-review serves four flows. kship uses all seven blocks.</h2></div>
+  <div class="sec-head"><p class="ve-label caps">Coverage</p><h2>cross-review serves three flows. kship uses all seven blocks.</h2></div>
   <figure>
-    <div class="frame"><svg class="ve-svg" viewBox="0 0 860 410" aria-label="Matrix of five flows against seven shared skills. cross-review is used directly by four flows. kship uses all seven." role="img" style="--ve-min: 738px">
+    <div class="frame"><svg class="ve-svg" viewBox="0 0 860 410" aria-label="Matrix of four flows against seven shared skills. cross-review is used directly by three flows. kship uses all seven." role="img" style="--ve-min: 738px">
       <text class="ch" x="280" y="44">/ship</text>
       <text class="ch" x="390" y="44">/review-pr</text>
       <text class="ch" x="500" y="44">/unblock-pr</text>
       <text class="ch" x="610" y="44">/teardown</text>
-      <text class="ch" x="720" y="44">review-eval</text>
       <g class="ve-axis">
         <path d="M30 60H830M30 106H830M30 152H830M30 198H830M30 244H830M30 290H830M30 336H830M30 382H830"/>
       </g>
-      <text class="rl key" x="30" y="97">cross-review</text><text class="cnt" x="830" y="97">4 flows</text>
-      <circle class="dot key" cx="280" cy="83" r="9"/><circle class="dot key" cx="390" cy="83" r="9"/><circle class="dot key" cx="500" cy="83" r="9"/><circle class="dot key" cx="720" cy="83" r="9"/>
+      <text class="rl key" x="30" y="97">cross-review</text><text class="cnt" x="830" y="97">3 flows</text>
+      <circle class="dot key" cx="280" cy="83" r="9"/><circle class="dot key" cx="390" cy="83" r="9"/><circle class="dot key" cx="500" cy="83" r="9"/>
 
       <text class="rl" x="30" y="143">orca-cli</text><text class="cnt" x="830" y="143">2 flows + 1 via</text>
       <circle class="dot" cx="280" cy="129" r="9"/><circle class="dot via" cx="390" cy="129" r="8"/><circle class="dot" cx="610" cy="129" r="9"/>
@@ -433,11 +432,9 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
       <rect class="ve-bnd" x="10" y="300" width="840" height="100"/><text class="ve-bnd-t" x="22" y="320">/teardown</text>
       <path class="ve-e" d="M160 362H230"/><text class="ve-el" x="195" y="353">moves</text>
       <path class="ve-e" d="M360 362H430"/><text class="ve-el" x="395" y="353">checks</text>
-      <path class="ve-e is-async" d="M560 362H630"/><text class="ve-el" x="595" y="353">feeds</text>
       <g class="ve-n"><rect class="sh" x="30" y="336" width="130" height="52"/><text x="95" y="354">relocate</text><text class="sub" x="95" y="374">spawn-session</text></g>
       <g class="ve-n"><rect class="sh" x="230" y="336" width="130" height="52"/><text x="295" y="354">remove</text><text class="sub" x="295" y="374">orca-cli</text></g>
       <g class="ve-n"><rect class="sh" x="430" y="336" width="130" height="52"/><text x="495" y="354">verify clean</text><text class="sub" x="495" y="374">no leftovers</text></g>
-      <g class="ve-n"><rect class="sh" x="630" y="336" width="150" height="52"/><text x="705" y="354">review-eval</text><text class="sub" x="705" y="374">if the PR merged</text></g>
 
       <rect class="ve-bnd" x="10" y="410" width="840" height="100"/><text class="ve-bnd-t" x="22" y="430">/request-reviews</text>
       <path class="ve-e" d="M160 472H230"/><text class="ve-el" x="195" y="463">maps</text>
@@ -453,19 +450,14 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
 <section>
   <div class="sec-head"><p class="ve-label caps">Feedback loop</p><h2>Human review comments tune the AI reviewers</h2></div>
   <figure>
-    <div class="frame"><svg class="ve-svg" viewBox="0 0 860 260" aria-label="Loop: unblock-pr proposes a rule for REVIEW.md, cross-review follows REVIEW.md, review-eval scores cross-review and tunes REVIEW.md. teardown triggers review-eval." role="img" style="--ve-min: 738px">
+    <div class="frame"><svg class="ve-svg" viewBox="0 80 860 100" aria-label="Loop: unblock-pr proposes a rule for REVIEW.md. cross-review follows REVIEW.md." role="img" style="--ve-min: 738px">
       <path class="ve-e" d="M170 128H250"/><text class="ve-el" x="210" y="119">proposes</text>
       <path class="ve-e" d="M390 128H470"/><text class="ve-el" x="430" y="119">steers</text>
-      <path class="ve-e" d="M610 128H690"/><text class="ve-el" x="650" y="119">scores</text>
-      <path class="ve-e is-hot" d="M760 154V210H320V154"/><text class="ve-el" x="540" y="201">tunes the rubric</text>
-      <path class="ve-e is-async" d="M760 56V102"/><text class="ve-el r" x="770" y="84">triggers</text>
-      <g class="ve-n"><rect class="sh" x="690" y="12" width="140" height="44"/><text x="760" y="34">teardown</text></g>
       <g class="ve-n"><rect class="sh" x="30" y="102" width="140" height="52"/><text x="100" y="120">unblock-pr</text><text class="sub" x="100" y="140">human comments</text></g>
       <g class="ve-n is-key"><rect class="sh" x="250" y="102" width="140" height="52"/><text x="320" y="120">REVIEW.md</text><text class="sub" x="320" y="140">shared rules</text></g>
       <g class="ve-n"><rect class="sh" x="470" y="102" width="140" height="52"/><text x="540" y="120">cross-review</text><text class="sub" x="540" y="140">4 reviewers</text></g>
-      <g class="ve-n"><rect class="sh" x="690" y="102" width="140" height="52"/><text x="760" y="120">review-eval</text><text class="sub" x="760" y="140">weekly run</text></g>
     </svg></div>
-    <figcaption><span class="fig-n">Fig. 4</span>review-eval scores the reviewers against human comments on past PRs. Run it after you change REVIEW.md, a rubric, or a reviewer model.</figcaption>
+    <figcaption><span class="fig-n">Fig. 4</span>unblock-pr proposes rules from human review comments. You decide which go into REVIEW.md.</figcaption>
   </figure>
 </section>
 
@@ -487,13 +479,13 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
   </table></div>
   <div class="rules">
     <div><p class="ve-label caps">AGENTS.md</p><p>Always loaded. Sets code rules, test rules, the Kibana remotes, and the team labels.</p></div>
-    <div><p class="ve-label caps">REVIEW.md</p><p>Read by cross-review, review-pr, and unblock-pr. review-eval scores it.</p></div>
+    <div><p class="ve-label caps">REVIEW.md</p><p>Read by cross-review, review-pr, and unblock-pr.</p></div>
   </div>
 </section>
 
 <section class="sources" aria-label="Sources">
   <p class="ve-label caps">Sources</p>
-  <p><code>agents/skills/kship/SKILL.md</code> · <code>ship-plan</code> · <code>ship-implement</code> · <code>ship-review</code> · <code>review-pr</code> · <code>unblock-pr</code> · <code>teardown</code> · <code>review-eval</code> · <code>cross-review</code></p>
+  <p><code>agents/skills/kship/SKILL.md</code> · <code>ship-plan</code> · <code>ship-implement</code> · <code>ship-review</code> · <code>review-pr</code> · <code>unblock-pr</code> · <code>teardown</code> · <code>cross-review</code></p>
 </section>
 </main><script data-ve-kit>
 // Reader replies, shared by kit pages and plan pages: the note popover, the selection buttons, and sending one reply

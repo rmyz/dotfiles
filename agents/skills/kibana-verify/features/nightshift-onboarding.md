@@ -18,7 +18,7 @@ EBT click events: the local shipper writes them to `ebt-kibana-browser` with `ev
 `POST ebt-kibana-browser/_search {"sort":[{"timestamp":"asc"}],"query":{"bool":{"filter":[{"term":{"event_type":"click"}},{"range":{"timestamp":{"gte":"<time before click>"}}}]}}}`
 (`ebt-kibana-browser-click-with-action` is not populated by the local shipper.) Events arrive within about 1 s.
 1. Real mouse click: `agent-browser eval` the element centre (`getBoundingClientRect`), then `agent-browser mouse move x y`, `mouse down`, `mouse up`. Expect one event per click.
-2. Setup prompt: `[data-test-subj=nightshiftSetUpServiceAccount]` then steps Add data (Proceed), Connect other sources (Skip this step), Try first investigation, Create first automation.
+2. Setup prompt: `[data-test-subj=nightshiftSetUpServiceAccount]` then steps Add data (Proceed), Connect other sources (Skip this step), Run your first investigation, Create first automation.
 3. Step links: `[data-test-subj=nightshiftOnboardingStepLink-<addData|connectSources|investigate>]` jump back to a step.
 4. Investigate step: `nightshiftOnboardingSuggestionInvestigateButton`, custom question `nightshiftOnboardingCustomPrompt` then `nightshiftOnboardingInvestigateButton`, `nightshiftOnboardingProceedToAutomationButton`.
 5. Automate step: `nightshiftOnboardingTrialInvestigationOpen` (View results), `nightshiftOnboardingCreateAutomation`, `nightshiftOnboardingEditAutomation` (opens detail flyout; `automationActionsButton` then `automationDeleteButton` opens the delete modal with `nightshiftOnboardingDeleteAutomationCancel` and `...Confirm`), `nightshiftOnboardingDoneButton` or `nightshiftOnboardingFinishButton`.

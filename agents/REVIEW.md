@@ -138,7 +138,6 @@ named section.
 - Delete a rule when a lint rule starts to enforce it.
 - Add a rule only when the same comment appears in at least two PRs and a reviewer
   can see its trigger in a diff. Add the trigger to "Triggers".
-- A reviewer miss on a small diff is a gap in this file. Add the missing rule, then
-  run `review-eval` on `dev` and `holdout`.
-- A rule that has caught nothing in `review-eval` and in real reviews for a quarter
+- A reviewer miss on a small diff is a gap in this file. Add the missing rule.
+- A rule that has caught nothing in real reviews for a quarter
   is a candidate for deletion. Prune the file at that review.
