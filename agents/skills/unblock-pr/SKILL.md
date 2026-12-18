@@ -71,10 +71,10 @@ failure, follow `references/ci.md`.
 
 ## Step 4: Push and wait
 
-Push with `git push origin HEAD`. On a draft PR, comment `/ci`:
+Push with `git push origin HEAD`. Then run the `/ci` script. It posts `/ci` only on an open draft PR:
 
 ```bash
-gh pr comment <PR_NUMBER> --body '/ci'
+~/.agents/skills/create-pr/scripts/post-ci.sh <PR_NUMBER>
 ```
 
 Then run `pr.mjs wait <PR_NUMBER> --for libra,ci`. When it prints `pending`, run it

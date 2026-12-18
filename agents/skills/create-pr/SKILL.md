@@ -138,7 +138,7 @@ PR_URL=$(gh pr create \
   --label "<BACKPORT_LABEL>" \
   --body-file "$BODY_FILE")
 
-gh pr comment "$PR_URL" --body '/ci'
+~/.agents/skills/create-pr/scripts/post-ci.sh "$PR_URL"
 ```
 
 Omit `Closes #<id>` if there is no public issue. Omit `## Demo` if there is no demo file. Insert `## Risk`
